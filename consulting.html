@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d46">
+  <title>Consulting | R Methods</title>
+  <meta name="description" content="Practical, structured learning in R programming, applied statistics, data analysis and consulting from R Methods.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/pages.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="consulting" data-root="">
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span>Practical learning in R Programming, Statistics &amp; Data Analytics</span>
+      <a href="https://rmethods.com">rmethods.com</a>
+    </div>
+  </div>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="R Methods home">
+        <img src="https://rmethods.com/wp-content/uploads/2024/12/R-methods-logo.png" alt="">
+        <span><strong>R METHODS</strong><small>Learn · Analyse · Apply</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav" id="mainNav" aria-label="Main navigation">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="learning.html" data-nav="learning">Learning</a>
+        <a href="training.html" data-nav="training">Training</a>
+        <a href="consulting.html" data-nav="consulting">Consulting</a>
+        <a href="about.html" data-nav="about">About</a>
+        <a class="nav-cta" href="contact.html" data-nav="contact">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="homeHero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">R Methods · Practical learning</div>
+        <h1>Build confidence with data, statistics &amp; R.</h1>
+        <p>A structured learning space for R programming and applied statistics — from understanding data and probability to statistical inference, experimental design and data analysis.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#learning">Explore learning topics&nbsp; →</a>
+          <a class="secondary" href="training.html">View training programmes</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="mini">Learn by doing</div>
+        <h2>From concepts to practical application</h2>
+        <ul>
+          <li>R programming fundamentals</li>
+          <li>Probability &amp; statistical foundations</li>
+          <li>Data analysis and visualization</li>
+          <li>Inference, experiments &amp; modelling</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="learning">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="kicker">Explore the knowledge library</div><h2>Learn at your own pace</h2></div>
+        <p>Browse the learning material by subject, or search for a specific topic in the complete library below.</p>
+      </div>
+      <div class="cards">
+        <div class="feature"><div class="icon">∑</div><h3>Statistics &amp; Probability</h3><p>Build foundations in data, probability, distributions, descriptive statistics and statistical inference.</p><a href="#library" data-action="filter-library" data-category="Statistics &amp; Data Analysis">Explore statistics →</a></div>
+        <div class="feature"><div class="icon">R</div><h3>R Programming</h3><p>Learn R and RStudio, data structures, objects, functions, packages, data frames and data manipulation.</p><a href="#library" data-action="filter-library" data-category="R Programming">Explore R programming →</a></div>
+        <div class="feature"><div class="icon">▥</div><h3>Training Programmes</h3><p>Explore macro and micro courses spanning biostatistics, data analytics, Power BI, Tableau and R.</p><a href="training.html">View programmes →</a></div>
+        <div class="feature"><div class="icon">⌁</div><h3>Applied Analytics</h3><p>Explore practical applications in healthcare analytics, supply chain optimization and forecasting.</p><a href="consulting.html">Explore consulting →</a></div>
+        <div class="feature"><div class="icon">⌘</div><h3>Practice &amp; Assessment</h3><p>Reinforce your learning with topic-based quizzes, worked examples and practical exercises.</p><a href="#library" data-action="filter-library" data-category="Statistics &amp; Data Analysis">Find practice topics →</a></div>
+        <div class="feature"><div class="icon">◎</div><h3>Getting Started</h3><p>Set up R and RStudio and understand how to navigate the learning material effectively.</p><a href="#how-to-use-this-website-effectively" data-action="open-page" data-slug="how-to-use-this-website-effectively">Start here →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap band-inner">
+      <div class="band-grid">
+        <div>
+          <div class="kicker">Our approach</div>
+          <h2>More practical-oriented training.</h2>
+          <p>R-Methods is a training organisation focused on R programming. The learning material is organized to help learners progress from foundational concepts towards practical analysis.</p>
+          <div class="pill-list"><span class="pill">R Programming</span><span class="pill">Applied Statistics</span><span class="pill">Data Analysis</span><span class="pill">Statistical Inference</span><span class="pill">Experimental Design</span></div>
+        </div>
+        <div class="quote">“Welcome to R Methods, your structured guide to mastering R programming &amp; applied statistics that includes data analysis, statistical inference, experimental designs and more.”<br><small>— How to Use This Website Effectively</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="library" id="library">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="kicker">Complete topic index</div><h2>Browse the learning library</h2></div>
+        <p>Search across the published pages from the R Methods website export.</p>
+      </div>
+      <div class="library-controls">
+        <input class="search" id="librarySearch" type="search" placeholder="Search topics, courses and concepts…" aria-label="Search topics">
+        <select id="categoryFilter" class="search" aria-label="Filter by category">
+          <option value="">All categories</option>
+          <option>Statistics &amp; Data Analysis</option>
+          <option>R Programming</option>
+          <option>Courses</option>
+          <option>Consulting</option>
+          <option>R-Methods</option>
+        </select>
+      </div>
+      <div class="library-grid" id="libraryGrid"></div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="blog-index" id="blogIndex" hidden>
+    <div class="wrap">
+      <div class="section-head"><div><div class="kicker">From the R Methods library</div><h1>Insights &amp; case studies</h1></div><p>Explore applied analytics and consulting articles.</p></div>
+      <div class="blog-grid" id="blogGrid"></div>
+    </div>
+  </section>
+
+  <div class="content-shell" id="reader" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="side-title">Explore topics</div>
+      <input class="search" id="sideSearch" type="search" placeholder="Find a topic…" aria-label="Find a topic">
+      <div class="groups" id="sideGroups"></div>
+    </aside>
+    <main class="article" id="article"><div class="empty-note">Choose a topic from the navigation.</div></main>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand" href="index.html">
+            <img src="https://rmethods.com/wp-content/uploads/2024/12/R-methods-logo.png" alt="">
+            <span><strong>R METHODS</strong><small>Learn · Analyse · Apply</small></span>
+          </a>
+          <p>Practical-oriented training in R programming, applied statistics and data analysis.</p>
+        </div>
+        <div><h2>Explore</h2><p><a href="training.html">Training programmes</a></p><p><a href="consulting.html">Consulting services</a></p><p><a href="learning.html#library">Learning library</a></p><p><a href="blogs/index.html">Insights &amp; case studies</a></p></div>
+        <div><h2>Information</h2><p><a href="about.html">About R-Methods</a></p><p><a href="contact.html">Contact us</a></p><p><a href="#privacy-policy" data-action="open-page" data-slug="privacy-policy">Privacy policy</a></p></div>
+      </div>
+      <div class="copyright">© <span id="year"></span> R Methods. Learning content reproduced from the supplied WordPress export.</div>
+    </div>
+  </footer>
+</body>
+</html>
