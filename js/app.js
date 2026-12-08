@@ -42,18 +42,13 @@ function openPage(slug) {
   document.querySelectorAll('.section, .band, .library, #insightsIndex').forEach(element => {
     element.hidden = true;
   });
-  const articleOnly = document.body.dataset.page === 'article';
   document.getElementById('reader').hidden = false;
-  document.getElementById('reader').classList.toggle('article-only', articleOnly);
-  document.getElementById('sidebar').hidden = articleOnly;
+  document.getElementById('sidebar').hidden = false;
 
   const content = page.content
     ? localizeContentLinks(page.content)
     : '<div class="empty-note">This page was listed in the supplied export, but no page content was included.</div>';
-  const backLink = articleOnly
-    ? '<a class="back-link" href="insights.html">← Back to insights</a>'
-    : '';
-  document.getElementById('article').innerHTML = `${backLink}<div class="article-top"><div class="crumb">${escapeHtml(page.category)}</div><h1>${escapeHtml(page.title)}</h1></div>${content}`;
+  document.getElementById('article').innerHTML = `<div class="article-top"><div class="crumb">${escapeHtml(page.category)}</div><h1>${escapeHtml(page.title)}</h1></div>${content}`;
   document.querySelectorAll('.side-link').forEach(link => {
     link.classList.toggle('active', link.dataset.slug === slug);
   });
@@ -77,7 +72,7 @@ function renderSide(filter = '') {
     if (!matches.length) return;
     const group = document.createElement('div');
     group.className = 'group';
-    group.innerHTML = `<h2>${escapeHtml(category)}</h2>${matches.map(page =>
+    group.innerHTML = `<h4>${escapeHtml(category)}</h4>${matches.map(page =>
       `<a class="side-link" data-action="open-page" data-slug="${escapeHtml(page.slug)}" href="#${encodeURIComponent(page.slug)}">${escapeHtml(page.title)}</a>`
     ).join('')}`;
     root.appendChild(group);
