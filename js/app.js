@@ -34,6 +34,36 @@ function closeMenu() {
   document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
 }
 
+function setActiveNav(route) {
+  const activeNav = route === 'about-r-methods'
+    ? 'about'
+    : route === 'contact-us'
+      ? 'contact'
+      : route;
+  document.querySelectorAll('.nav a[data-nav]').forEach(link => {
+    link.classList.toggle('active', link.dataset.nav === activeNav);
+  });
+}
+
+function clearPageHash() {
+  if (location.hash) {
+    history.replaceState(null, '', `${location.pathname}${location.search}`);
+  }
+}
+
+function showHome() {
+  document.getElementById('homeHero').hidden = false;
+  document.querySelectorAll('.section, .band, .library').forEach(element => {
+    element.hidden = false;
+  });
+  document.getElementById('insightsIndex').hidden = true;
+  document.getElementById('reader').hidden = true;
+  clearPageHash();
+  setActiveNav('home');
+  closeMenu();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function openPage(slug) {
   const page = pageBySlug[slug];
   if (!page) return false;
@@ -52,6 +82,9 @@ function openPage(slug) {
   document.querySelectorAll('.side-link').forEach(link => {
     link.classList.toggle('active', link.dataset.slug === slug);
   });
+  if (['training', 'consulting', 'about-r-methods', 'contact-us'].includes(slug)) {
+    setActiveNav(slug);
+  }
 
   if (document.body.dataset.page === 'home') {
     history.replaceState(null, '', `#${encodeURIComponent(slug)}`);
@@ -93,7 +126,7 @@ function renderLibrary() {
   document.getElementById('resultCount').textContent = `Showing ${visiblePages.length} of ${matches.length} matching pages`;
 }
 
-function showLearning() {
+function showLearning(targetId = 'learning') {
   document.getElementById('homeHero').hidden = true;
   document.querySelectorAll('.section').forEach(section => {
     section.hidden = section.id !== 'learning';
@@ -104,6 +137,10 @@ function showLearning() {
   document.querySelector('.library').hidden = false;
   document.getElementById('insightsIndex').hidden = true;
   document.getElementById('reader').hidden = true;
+  clearPageHash();
+  setActiveNav('learning');
+  closeMenu();
+  document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
 }
 
 function renderInsightsIndex() {
@@ -112,6 +149,7 @@ function renderInsightsIndex() {
     element.hidden = true;
   });
   document.getElementById('insightsIndex').hidden = false;
+  clearPageHash();
   document.getElementById('insightsGrid').innerHTML = consultingArticleSlugs.map(slug => {
     const page = pageBySlug[slug];
     if (!page) return '';
@@ -119,6 +157,45 @@ function renderInsightsIndex() {
     const articlePath = `${encodeURIComponent(slug)}.html`;
     return `<article class="insight-card"><div class="kicker">${escapeHtml(page.category)}</div><h2><a href="${articlePath}">${escapeHtml(page.title)}</a></h2><p>${escapeHtml(description)}…</p><a class="read-more" href="${articlePath}">Read article →</a></article>`;
   }).join('');
+}
+
+function navigateToLink(link) {
+  const target = new URL(link.href, location.href);
+  if (target.origin !== location.origin) return false;
+
+  const filename = target.pathname.split('/').pop();
+  if (filename === 'index.html' || !filename) {
+    showHome();
+    return true;
+  }
+  if (filename === 'learning.html') {
+    showLearning(target.hash === '#library' ? 'library' : 'learning');
+    return true;
+  }
+  if (filename === 'insights.html') {
+    renderInsightsIndex();
+    closeMenu();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return true;
+  }
+
+  const pageSlug = filename === 'about.html'
+    ? 'about-r-methods'
+    : filename === 'contact.html'
+      ? 'contact-us'
+      : filename.replace(/\.html$/, '');
+  if (pageBySlug[pageSlug]) return openPage(pageSlug);
+
+  const hash = decodeURIComponent(target.hash.slice(1));
+  if (hash === 'learning') {
+    showLearning();
+    return true;
+  }
+  if (hash === 'library') {
+    showLearning('library');
+    return true;
+  }
+  return pageBySlug[hash] ? openPage(hash) : false;
 }
 
 document.getElementById('librarySearch').addEventListener('input', renderLibrary);
@@ -129,20 +206,43 @@ document.getElementById('menuToggle').addEventListener('click', event => {
   event.currentTarget.setAttribute('aria-expanded', String(isOpen));
 });
 document.addEventListener('click', event => {
-  const link = event.target.closest('a[data-action]');
-  if (link) {
-    if (link.dataset.action === 'open-page') {
-      event.preventDefault();
+  const link = event.target.closest('a');
+  if (!link) return;
+
+  if (link.dataset.action) {
+    event.preventDefault();
+    if (link.dataset.action === 'show-home') {
+      showHome();
+    } else if (link.dataset.action === 'show-learning') {
+      showLearning();
+    } else if (link.dataset.action === 'open-page') {
       openPage(link.dataset.slug);
     } else if (link.dataset.action === 'filter-library') {
-      event.preventDefault();
       document.getElementById('categoryFilter').value = link.dataset.category;
       renderLibrary();
       document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
     }
     return;
   }
-  if (event.target.closest('.nav a')) closeMenu();
+
+  if (link.closest('.nav')) {
+    event.preventDefault();
+    if (link.dataset.nav === 'home') {
+      showHome();
+    } else if (link.dataset.nav === 'learning') {
+      showLearning();
+    } else {
+      navigateToLink(link);
+      closeMenu();
+    }
+    return;
+  }
+
+  if (navigateToLink(link)) {
+    event.preventDefault();
+    return;
+  }
+
 });
 window.addEventListener('hashchange', () => {
   const slug = decodeURIComponent(location.hash.slice(1));
@@ -154,14 +254,7 @@ renderSide();
 renderLibrary();
 
 const pageRoute = document.body.dataset.page;
-const activeNav = pageRoute === 'about-r-methods'
-  ? 'about'
-  : pageRoute === 'contact-us'
-    ? 'contact'
-    : pageRoute;
-document.querySelectorAll('.nav a[data-nav]').forEach(link => {
-  link.classList.toggle('active', link.dataset.nav === activeNav);
-});
+setActiveNav(pageRoute);
 if (pageRoute === 'insights') {
   renderInsightsIndex();
 } else if (pageRoute === 'article') {
